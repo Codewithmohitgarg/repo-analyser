@@ -13,7 +13,7 @@ function App() {
   const { favorites, addFavorite, removeFavorite } = useFavorites();
 
   const handleSubmit = async (e) => {
-    // ... (Aapka fetch logic jaisa tha waisa hi rahega)
+    // ... (Aapka fetch logic yahi rahega)
     e.preventDefault();
     if (!username) {
       setError('Please enter a username.');
@@ -38,45 +38,47 @@ function App() {
 
   return (
     <div className="container">
-      <h1>GitHub User Analyzer 🚀</h1>
+      <h1>RepoProbe 🛰️</h1> {/* Naya Naam */}
       
       <form onSubmit={handleSubmit} className="search-form">
         <input
           type="text"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
-          placeholder="Enter GitHub username..."
+          placeholder="Enter GitHub username to probe..."
         />
         <button type="submit" disabled={loading}>
-          {loading ? 'Searching...' : 'Search'}
+          {loading ? 'Probing...' : 'Analyze'}
         </button>
       </form>
 
-      {/* Result Display Area */}
-      <div className="results">
-        {loading && <p>Loading...</p>}
-        {error && <p className="error">{error}</p>}
+      {error && <p className="error-message">{error}</p>}
+
+      <div className="results-section">
+        {loading && <p className="loading-message">Fetching data...</p>}
         
         {userData && (
           <div className="user-card">
-            <img src={userData.avatar_url} alt="User Avatar" />
-            <h2>{userData.name} (@{userData.login})</h2>
-            <p>{userData.bio || 'No bio available.'}</p>
+            <img src={userData.avatar_url} alt={`${userData.login} avatar`} />
+            <h2>{userData.login}</h2>
+            <p>{userData.bio || 'No bio provided'}</p>
+            
             <ul>
-              <li><strong>Followers:</strong> {userData.followers}</li>
-              <li><strong>Following:</strong> {userData.following}</li>
-              <li><strong>Public Repos:</strong> {userData.public_repos}</li>
+              <li><strong>{userData.followers}</strong>Followers</li>
+              <li><strong>{userData.following}</strong>Following</li>
+              <li><strong>{userData.public_repos}</strong>Public Repos</li>
             </ul>
+            
             <div className="card-actions">
               <a href={userData.html_url} target="_blank" rel="noopener noreferrer">
-                View Profile
+                View GitHub Profile
               </a>
               {/* 3. Add to Favorite button */}
               <button 
                 onClick={() => addFavorite(userData)} 
                 className="fav-button"
               >
-                Add to Favorites ⭐
+                Add to Watchlist ⭐
               </button>
             </div>
           </div>
@@ -86,7 +88,7 @@ function App() {
       {/* 4. Favorites List Dikhana */}
       {favorites.length > 0 && (
         <div className="favorites-section">
-          <h2>Your Favorites</h2>
+          <h2>Repo Watchlist 🔍</h2>
           <div className="favorites-grid">
             {favorites.map((user) => (
               <div key={user.id} className="favorite-card">
